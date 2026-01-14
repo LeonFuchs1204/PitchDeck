@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Deck</title>
+
+  <!-- Reveal.js via CDN (kein Build, kein Install nötig) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+
+  <style>
+    /* ====== Dark, cineastisch, ruhig (wie dein Referenz-Deck) ====== */
+    :root { --bg: #0b0b0b; --fg: #f2f2f2; --muted: rgba(242,242,242,.75); }
+    body { background: var(--bg); }
+    .reveal { color: var(--fg); }
+    .reveal .slides { text-align: left; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none; letter-spacing: .02em; }
+    .reveal h1 { font-size: 2.2em; margin: 0 0 .35em 0; }
+    .reveal h2 { font-size: 1.8em; margin: 0 0 .35em 0; }
+    .reveal p  { color: var(--muted); font-size: 1.05em; line-height: 1.4; }
+
+    /* Layout-Helfer */
+    .stack { display: grid; gap: 18px; }
+    .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+    .label { font-size: .85em; letter-spacing: .12em; text-transform: uppercase; color: rgba(242,242,242,.55); }
+    .big { font-size: 1.25em; color: var(--fg); }
+    .fine { font-size: .95em; color: rgba(242,242,242,.62); }
+
+    /* Medien responsiv */
+    .media { width: 100%; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.04); }
+    .media iframe { width: 100%; height: 520px; display:block; }
+    .media video { width: 100%; height: auto; display:block; }
+    .media img { width: 100%; height: auto; display:block; }
+
+    /* Kleine Fußzeile */
+    .foot { position: absolute; left: 0; bottom: -14px; font-size: .85em; color: rgba(242,242,242,.45); }
+
+    /* Weniger “PowerPoint-Look” */
+    .reveal .progress { height: 3px; }
+    .reveal .slide-number { background: transparent; color: rgba(242,242,242,.55); }
+  </style>
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Wir nutzen Markdown aus slides.md -->
+      <section data-markdown="slides.md"
+               data-separator="^\n---\n$"
+               data-separator-vertical="^\n--\n$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,                 // URL merkt sich Slide (praktisch zum Teilen)
+      controls: true,             // Pfeile sichtbar
+      progress: true,             // Fortschrittsbalken unten
+      slideNumber: true,          // Slide-Nummer
+      navigationMode: 'linear',   // fühlt sich an wie „Deck“
+      loop: false,
+      transition: 'none',         // keine Animationen
+      backgroundTransition: 'none',
+      center: false,              // linksbündig, „cineastisch“
+      width: 1280,
+      height: 720,                // 16:9
+      plugins: [ RevealMarkdown, RevealNotes ]
+    });
+  </script>
+</body>
+</html>
